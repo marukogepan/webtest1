@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SELF LINER NOTES | Messo² DATACENTER</title>
+
+    <style>
+
+        html {
+            overflow-y: scroll;
+        }
+
+        body {
+            margin: 0;
+            color: #222;
+            background: #fff;
+            font-family: "Yu Mincho",
+                         "Hiragino Mincho ProN",
+                         "Times New Roman",
+                         serif;
+        }
+
+        header {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header h1 {
+            font-size: 18px;
+            font-weight: normal;
+            letter-spacing: 0.08em;
+        }
+
+        /* ハンバーガーメニュー */
+
+        .menu-button {
+    position: fixed;
+    top: 40px;
+    left: min(500px, 5vw);
+    z-index: 1000;
+
+    width: 50px;
+    height: 50px;
+    padding: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 5px;
+    background: #e0e0e0;
+
+    font-size: 32px;
+    cursor: pointer;
+}
+
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 998;
+        }
+
+        .menu-overlay.open {
+            display: block;
+        }
+
+        .menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: min(320px, 85vw);
+            height: 100vh;
+            box-sizing: border-box;
+            padding: 100px 40px;
+            background: #fff;
+            z-index: 999;
+            overflow-y: auto;
+        }
+
+        .menu.open {
+            display: block;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        .menu a {
+            display: block;
+            padding: 10px 0;
+            color: #222;
+            text-decoration: none;
+        }
+
+        /* メイン */
+
+        main {
+            width: min(800px, 90%);
+            margin: 80px auto;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: normal;
+            letter-spacing: 0.1em;
+        }
+
+        /* GIF */
+
+        .liner-gif {
+            display: block;
+            width: min(100%, 500px);
+            height: auto;
+            margin: 80px auto 100px;
+        }
+
+        /* 年度切り替え */
+
+        .year-list {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .year-list button,
+        .sort-buttons button {
+            padding: 0;
+            border: none;
+            background: none;
+            font: inherit;
+            color: #aaa;
+            cursor: pointer;
+        }
+
+        .year-list button.active,
+        .sort-buttons button.active {
+            color: #222;
+            text-decoration: underline;
+        }
+
+        /* リリース順切り替え */
+
+        .sort-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        /* 楽曲一覧 */
+
+        .song-item {
+            border-bottom: 1px solid #ccc;
+        }
+
+        .song-item:first-child {
+            border-top: 1px solid #ccc;
+        }
+
+        .song-button {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            padding: 20px 0;
+            border: none;
+            background: none;
+            color: #222;
+            font: inherit;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        /* ライナーノーツ本文 */
+
+        .song-content {
+            padding: 20px 0 50px;
+            line-height: 2;
+            overflow-wrap: anywhere;
+        }
+
+        .song-content[hidden] {
+            display: none;
+        }
+
+        .song-content img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .empty-message {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        footer {
+            text-align: center;
+            padding: 40px 0;
+            font-size: 12px;
+        }
+
+        /* スマホ */
+
+        @media (max-width: 768px) {
+
+            .menu-button {
+                top: 20px;
+                left: 20px;
+                padding: 0;
+            }
+
+            header h1 {
+                font-size: 14px;
+            }
+
+            main {
+                margin: 60px auto;
+            }
+
+            .liner-gif {
+                margin: 60px auto 80px;
+            }
+        }
+
+        .writing-date{
+            display: block;
+            text-align: right;
+            font-size: 12px;
+            color: #888;
+            margin-top: 20px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- ハンバーガーメニュー -->
+
+    <button class="menu-button"
+            onclick="toggleMenu()">☰</button>
+
+    <div class="menu-overlay"
+         onclick="toggleMenu()"></div>
+
+    <nav class="menu" id="menu">
+
+        <a href="./index.html">ENTRANCE</a>
+
+        <a href="./solo.html">SOLO CIRCLE</a>
+
+        <a href="./disco.html">DISCO GRAPHY</a>
+
+        <a href="./liner.html">SELF LINER NOTES</a>
+
+        <a href="./bio.html">BIOGRAPHY</a>
+
+       <a href="./lounge.html">LOUNGE</a>
+
+     <a href="./contact.html">CONTACT / OTHER</a>
+
+    </nav>
+
+    <!-- ヘッダー -->
+
+    <header>
+        <h1>Messo² DATACENTER</h1>
+    </header>
+
+    <main>
+
+        <h2 class="page-title">
+            SELF LINER NOTES
+        </h2>
+
+        <!-- GIF -->
+
+        <img class="liner-gif"
+             src="./image/LOGO.GIF"
+             alt="Messo²">
+
+        <!-- 年度切り替え -->
+
+        <div class="year-list"
+             id="yearList">
+        </div>
+
+        <!-- 並び替え -->
+
+        <div class="sort-buttons">
+
+            <button id="ascButton"
+                    onclick="changeOrder('ASC')">
+                ASC
+            </button>
+
+            <button id="descButton"
+                    onclick="changeOrder('DESC')">
+                DESC
+            </button>
+
+        </div>
+
+        <!-- 楽曲一覧 -->
+
+        <div id="songList"></div>
+
+    </main>
+
+    <footer>
+        © 2027 めそ²/まるこげぱん
+    </footer>
+
+    <script>
+
+        /* 楽曲データ */
+
+        const notes = {
+
+            "2027": [],
+
+            "2026": [
+
+                {
+                    title: "花雨（Kau)",
+                    date: "2026.04.03",
+                    text: `千冬ちゃんに出会って初めて完成させた楽曲です。
+                    『私のことなんて忘れて幸せになってほしい』という綺麗な願いを込めました。
+                    よくよく考えてみると、
+                    大切な人を失ったら忘れることなんて多分できないだろうなって思います。
+                    むしろ、一生それが足を引っ張る気がする。
+                    
+                    <span class="writing-date"> 2026.12.30 記</span>`
+
+                },
+
+                {
+                    title: "モンタージュ（Montage)",
+                    date: "2026.07.03",
+                    text: `真っ黒投稿祭2で音源を初公開。
+                    歪んだラブソング第一号。
+
+                    家族や友人、恋人etc...誰かのことを完全に嫌うのって無理じゃありませんか。
+                    大喧嘩に発展したり、嫌な部分が見え隠れしても、その人の良いところですぐに満たされてしまう。
+                    誰に対しても良い顔してるヤバ人間だと思われること間違いなし案件ですが、
+                    人間の良いところばっか見る＋自分なら絶対そんなことしないのに…と思うような、嫌な部分はご愛嬌だと思う。
+                    （思う、というよりは思い込みが近いかも？）
+                    他人への依存を加速させ、誰のことも可愛らしく見えてしまう。
+                    ポジティブの皮を被った気持ち悪いライフハックだ。
+
+                    <span class="writing-date"> 2026.12.30 記</span>`
+
+                },
+
+                {
+                    title: "壊夏（Trace of you)",
+                    date: "2026.08.08",
+                    text: `いろんなところで言っているのでご存知かもしれませんが、
+                    この楽曲は『モンタージュ』とカップリングになっています。
+                    『壊夏』の視点は男の子だと私自身の中で決めつけているんですが、
+                    公開している読物や歌詞を見ていると、彼の最低な部分が浮き上がってきます。
+                    良い曲というコメントを見るたび、
+                    ”あらやだ、ありがとう♡
+                    でも、綺麗な音楽に見せかけて一番終わっているんだぜ。ぐへへ。”と思っています。
+                    この音楽を作った人間が一番終わっている。
+
+                    <span class="writing-date"> 2026.12.30 記</span>`
+                },
+
+                {
+                    title: "入水、白昼の海（Escape)",
+                    date: "2026.12.20",
+                    text: `2026年の締めソングでした。
+                    一番ギターをかき鳴らした楽曲でもあります。
+                    唯一、この楽曲ではkillできませんでした。残念！
+                    語彙力がすごく吹っ飛んだ言い方をすれば、
+                    『生き方も音楽のうち。うおおおおおおおおおお』。
+                    この楽曲を投稿した7日後に誕生日を迎え、21歳に。
+                    まだまだ人生が長いはずなのに、こんな諦めた歌詞書いていて大丈夫？
+
+                    <span class="writing-date"> 2026.12.30 記</span>`
+                },
+
+                {
+                    title: "檻（Paradise Lost)",
+                    date: "2026.12.12",
+                    text: `歪んだラブソング第二号というか、歪み代表。
+                    デカい感情の曲といえば！ですね。
+                    そういえば、作中で1killが恒例になっていること、お気づきでしょうか。
+                    誰かを消したいわけではありませんが、人間の生死からなる記憶は美しいと思っています。
+                    最悪な過去も綺麗なまま残したい今も全部、閉じ込めてしまおう。
+
+                    <span class="writing-date"> 2026.12.30 記</span>`
+                },
+
+                {
+                    title: "無垢（Empty)",
+                    date: "2026.11.27",
+                    text: `読物にたどり着けないと後悔するんじゃないか！？
+                    初見の皆さんには概要欄を覗く習慣を求めます。
+                    コメント欄に一筆書いておけよ！っていう気持ちもよくわかりますが、
+                    一人で見つけた時のヤバさを体感して欲しいのです。
+                    意味ありげなMVをしていて、なんかよくわからん人間たちが出てきますが、
+                    MVと連動して公開している読物ができたのはこの楽曲よりも随分と後です。
+                    どうしてこうなったのか、私も意味がわかりません。
+                    楽曲の話っていうより、背景の話になっちゃったね。
+
+                    <span class="writing-date"> 2026.12.30 記</span>`
+
+                }
+
+            ],
+
+            "2025": [
+
+             {
+                    title: "海へ（to the sea)",
+                    date: "2025.10.11",
+                    text: `初投稿作品ですね。
+                    これを制作した当時から現在も変わらず、
+                    『死んだら、灰の半分くらいは海に撒いてよ』っていう思いがあります。
+                    海洋散骨に立ち会ったことが無くて、実際どんな段取りが行われているか知る由もないけれど。
+                    つらつらと書いている現在、
+                    『死んだら、灰の半分くらいは海に撒いてよ』っていう相手すらいない悲しきモンスターになっています。
+                    図々しいけどもう半分は墓に入れてくれ。
+                    めんどくさくなって、死んだからわからんだろうと全部墓に突っ込むより、
+                    そういえば、言ってたなあとうっすら思い出して、海へ行く。
+                    海に放つことができずに少しだけ持ち帰ろうとするけれど、
+                    やっぱ撒いて帰るような、不安定な人間さで誰かはいてほしい。
+                    醜さも綺麗さも全ては、あなただから。
+                    
+                    <span class="writing-date"> 2026.12.30 記</span>`
+
+                },
+            ]
+
+        };
+
+        /* 年度設定 */
+
+        const years = Object.keys(notes)
+            .sort((a, b) => Number(b) - Number(a));
+
+        let currentYear = years[0];
+
+        let currentOrder = "ASC";
+
+        /* 年度変更 */
+
+        function changeYear(year) {
+
+            currentYear = year;
+
+            renderNotes();
+
+        }
+
+        /* 並び順変更 */
+
+        function changeOrder(order) {
+
+            currentOrder = order;
+
+            renderNotes();
+
+        }
+
+        /* 楽曲一覧を表示 */
+
+        function renderNotes() {
+
+            const yearList =
+                document.getElementById("yearList");
+
+            const songList =
+                document.getElementById("songList");
+
+            yearList.innerHTML = "";
+
+            songList.innerHTML = "";
+
+            /* 年度ボタン */
+
+            years.forEach(year => {
+
+                const button =
+                    document.createElement("button");
+
+                button.textContent = year;
+
+                if (year === currentYear) {
+
+                    button.classList.add("active");
+
+                }
+
+                button.onclick = () => {
+
+                    changeYear(year);
+
+                };
+
+                yearList.appendChild(button);
+
+            });
+
+            /* ASC / DESC */
+
+            document.getElementById("ascButton")
+                .classList.toggle(
+                    "active",
+                    currentOrder === "ASC"
+                );
+
+            document.getElementById("descButton")
+                .classList.toggle(
+                    "active",
+                    currentOrder === "DESC"
+                );
+
+            /* リリース日で並び替え */
+
+            const sortedSongs =
+                [...notes[currentYear]]
+                    .sort((a, b) => {
+
+                        // 日付未入力の曲は常に末尾
+
+                        if (!a.date && !b.date) return 0;
+
+                        if (!a.date) return 1;
+
+                        if (!b.date) return -1;
+
+                        const result =
+                            a.date.localeCompare(b.date);
+
+                        return currentOrder === "ASC"
+                            ? result
+                            : -result;
+
+                    });
+
+            /* 楽曲がない場合 */
+
+            if (sortedSongs.length === 0) {
+
+                const message =
+                    document.createElement("p");
+
+                message.className = "empty-message";
+
+                message.textContent = "準備中……";
+
+                songList.appendChild(message);
+
+                return;
+
+            }
+
+            /* 楽曲を生成 */
+
+            sortedSongs.forEach(song => {
+
+                const item =
+                    document.createElement("div");
+
+                item.className = "song-item";
+
+                const button =
+                    document.createElement("button");
+
+                button.className = "song-button";
+
+                button.setAttribute(
+                    "aria-expanded",
+                    "false"
+                );
+
+                const title =
+                    document.createElement("span");
+
+                title.textContent = song.title;
+
+                const mark =
+                    document.createElement("span");
+
+                mark.textContent = "＋";
+
+                const content =
+                    document.createElement("div");
+
+                content.className = "song-content";
+
+                content.hidden = true;
+
+                content.innerHTML = song.text
+                    ? song.text.trim().replace(/\r?\n/g,"<br>")
+                    : "ライナーノーツは準備中です。";
+
+                button.append(title, mark);
+
+                item.append(button, content);
+
+                songList.appendChild(item);
+
+                /* ライナーノーツ開閉 */
+
+                button.onclick = () => {
+
+                    const opening = content.hidden;
+
+                    content.hidden = !opening;
+
+                    mark.textContent =
+                        opening ? "－" : "＋";
+
+                    button.setAttribute(
+                        "aria-expanded",
+                        String(opening)
+                    );
+
+                };
+
+            });
+
+        }
+
+        /* ハンバーガーメニュー */
+
+        function toggleMenu() {
+
+            document.getElementById("menu")
+                .classList.toggle("open");
+
+            document.querySelector(".menu-overlay")
+                .classList.toggle("open");
+
+            document.body.classList.toggle("menu-open");
+
+        }
+
+        /* 初期表示 */
+
+        renderNotes();
+
+    </script>
+
+</body>
+</html>
