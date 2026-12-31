@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIOGRAPHY | Messo² DATACENTER</title>
+
+    <style>
+        html {
+            overflow-y: scroll;
+        }
+
+        body {
+            margin: 0;
+            color: #222;
+            background: #fff;
+            font-family: "Yu Mincho",
+                         "Hiragino Mincho ProN",
+                         "Times New Roman",
+                         serif;
+        }
+
+        header {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: normal;
+            letter-spacing: 0.08em;
+        }
+
+        main {
+            width: 80%;
+            max-width: 800px;
+            margin: 80px auto 120px;
+        }
+
+        .page-title {
+            margin: 0 0 100px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: normal;
+            letter-spacing: 0.1em;
+        }
+
+        /* プロフィール画像と名前 */
+
+        .profile-top {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 90px;
+            margin-bottom: 100px;
+        }
+
+        .profile-frame {
+            position: relative;
+            width: 210px;
+            height: 210px;
+            border: 1px solid #bbb;
+            flex-shrink: 0;
+        }
+
+        .profile-frame img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 12px;
+            left: 12px;
+            object-fit: cover;
+            transform: rotate(5deg);
+        }
+
+        .profile-name h3 {
+            margin: 0;
+            font-size: 36px;
+            font-weight: normal;
+        }
+
+        .profile-name p {
+            margin: 12px 0 0;
+            font-size: 16px;
+            letter-spacing: 0.08em;
+        }
+
+        /* プロフィール本文 */
+
+        .profile-text {
+            max-width: 650px;
+            margin: 0 auto;
+            font-size: 16px;
+            line-height: 2.4;
+        }
+
+        .profile-text p {
+            margin: 0 0 40px;
+        }
+
+      /* ハンバーガーメニュー */
+
+        .menu-button {
+            position: fixed;
+            left: min(500px, 5vw);
+            top: 40px;
+            z-index: 1000;
+
+            width: 50px;
+            height: 50px;
+            padding: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 998;
+            display: none;
+        }
+
+        .menu-overlay.open {
+            display: block;
+        }
+
+        .menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: min(320px, 85vw);
+            height: 100vh;
+            height: 100dvh;
+
+            padding: 100px 40px;
+            box-sizing: border-box;
+            overflow-y: auto;
+
+            background: #fff;
+            z-index: 999;
+        }
+
+        .menu.open {
+            display: block;
+        }
+
+        .menu a {
+            display: block;
+            margin: 15px 0;
+            color: #222;
+            text-decoration: none;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .menu-button {
+                top: 20px;
+                left: 20px;
+                width: 44px;
+                height: 44px;
+                font-size: 24px;
+            }
+
+            .year-list {
+                gap: 30px;
+            }
+        }
+
+         /* フッター */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 11px;
+            color: #777777;
+        }
+       
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>Messo² DATACENTER</h1>
+    </header>
+
+    <button class="menu-button"
+            onclick="toggleMenu()"
+            aria-label="メニュー">
+        ☰
+    </button>
+
+    <div class="menu-overlay"
+         onclick="toggleMenu()">
+    </div>
+
+    <nav class="menu" id="menu">
+        <a href="./index.html">ENTRANCE</a>
+        <a href="./solo.html">SOLO CIRCLE</a>
+        <a href="./disco.html">DISCO GRAPHY</a>
+        <a href="./liner.html">SELF LINER NOTES</a>
+        <a href="./bio.html">BIOGRAPHY</a>
+       <a href="./lounge.html">LOUNGE</a>
+        <a href="./contact.html">CONTACT / OTHER</a>
+    </nav>
+
+    <main>
+
+        <h2 class="page-title">BIOGRAPHY</h2>
+
+        <div class="profile-top">
+
+            <div class="profile-frame">
+                <img src="./image/ICON.JPG" alt="めそ²">
+            </div>
+
+            <div class="profile-name">
+                <h3>めそ²</h3>
+                <p>ボカロP（広義）</p>
+            </div>
+
+        </div>
+
+        <div class="profile-text">
+
+            <p>
+                2005年12月27日生まれ。一般成人ネキ。<br>
+                ギター、ベース、何から何まで独学。<br>
+                独り身を逆手にとって、音楽制作もサークル運営もワンマン稼働でのびのびと。<br>
+                音楽を作っている時が生きていて最高の瞬間だと思う。<br>
+                元々シンガーソングライター志望だったけどしっかり挫折。
+            </p>
+
+            <p>
+                2025年10月11日にmayoiuni名義で初作品『海へ』を投稿。<br>
+                2026年4月からはおこげ名義で本格始動。<br>
+                2026年12月からは三度目の正直と称し、めそ²へ名義変更。
+            </p>
+
+            <p>
+                『絶望や喪失をどれだけ綺麗に見せられるか』を作品の根底としています。<br>
+                決して明るい音楽ではないからこそ、<br>
+                あなたの音楽が好きです！と言われると照れてしまいます。えへ。
+            </p>
+
+        </div>
+
+    </main>
+
+    <footer>
+        © 2027 めそ² / まるこげぱん
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById("menu")
+                .classList.toggle("open");
+
+            document.querySelector(".menu-overlay")
+                .classList.toggle("open");
+
+            document.body.classList.toggle("menu-open");
+        }
+    </script>
+
+</body>
+</html>

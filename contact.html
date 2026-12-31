@@ -1,0 +1,690 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CONTACT / OTHER | Messo² DATACENTER</title>
+
+    <style>
+
+        html {
+            overflow-y: scroll;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            background: #fff;
+            color: #222;
+            font-family: "Yu Mincho",
+                         "Hiragino Mincho ProN",
+                         "Times New Roman",
+                         serif;
+        }
+
+        /* ヘッダー */
+
+        header {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 18px;
+            font-weight: normal;
+            letter-spacing: 0.08em;
+        }
+
+        /* ハンバーガーメニュー */
+
+        .menu-button {
+            position: fixed;
+            top: 40px;
+            left: min(500px, 5vw);
+            z-index: 1000;
+
+            width: 50px;
+            height: 50px;
+            padding: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border: none;
+            border-radius: 5px;
+            background: #e0e0e0;
+
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .menu-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 998;
+        }
+
+        .menu-overlay.open {
+            display: block;
+        }
+
+        .menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: min(320px, 85vw);
+            height: 100vh;
+            padding: 100px 40px;
+            box-sizing: border-box;
+
+            overflow-y: auto;
+            background: #fff;
+            z-index: 999;
+        }
+
+        .menu.open {
+            display: block;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        .menu a {
+            display: block;
+            padding: 12px 0;
+            color: #222;
+            text-decoration: none;
+        }
+
+        /* メイン */
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 80px 30px 100px;
+        }
+
+        .page-title {
+            margin: 0 0 100px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: normal;
+            letter-spacing: 0.1em;
+        }
+
+        /* CONTACT / OTHER */
+
+        .section-title {
+            margin: 0 0 40px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #ccc;
+
+            font-size: 24px;
+            font-weight: normal;
+            letter-spacing: 0.1em;
+        }
+
+        .other-section {
+            margin-top: 100px;
+        }
+
+        /* 開閉項目 */
+
+        .contact-item {
+            border-bottom: 1px solid #ccc;
+            scroll-margin-top: 100px;
+        }
+
+        .contact-header {
+            width: 100%;
+            padding: 20px 0;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+
+            border: none;
+            background: none;
+            color: #222;
+            font-family: inherit;
+            font-size: 18px;
+            text-align: left;
+            cursor: pointer;
+        }
+
+        .contact-icon {
+            margin-left: 20px;
+            font-size: 22px;
+        }
+
+        .contact-content {
+            display: none;
+            padding: 10px 0 35px;
+            font-size: 16px;
+            line-height: 2;
+        }
+
+        .contact-content.open {
+            display: block;
+        }
+
+        .contact-content p {
+            margin: 0 0 24px;
+        }
+
+        .contact-content p:last-child {
+            margin-bottom: 0;
+        }
+
+        .contact-content a {
+            color: #222;
+            text-decoration: underline;
+            text-underline-offset: 4px;
+        }
+
+        .contact-content a:hover {
+            opacity: 0.5;
+        }
+
+        .external-link {
+            display: inline-block;
+            margin-top: 10px;
+        }
+
+        /* フッター */
+
+        footer {
+            width: 100%;
+            margin: 0 auto;
+            padding: 40px 0;
+            text-align: center;
+            font-size: 12px;
+        }
+
+        /* スマートフォン */
+
+        @media (max-width: 768px) {
+
+            .menu-button {
+                top: 20px;
+                left: 20px;
+            }
+
+            main {
+                padding: 80px 25px 100px;
+            }
+
+            .contact-header {
+                font-size: 16px;
+            }
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <button class="menu-button"
+                onclick="toggleMenu()">☰</button>
+
+        <div class="menu-overlay"
+             onclick="toggleMenu()"></div>
+
+        <h1>Messo² DATACENTER</h1>
+
+    </header>
+
+    <nav class="menu" id="menu">
+
+        <a href="./index.html">ENTRANCE</a>
+        <a href="./solo.html">SOLO CIRCLE</a>
+        <a href="./disco.html">DISCO GRAPHY</a>
+        <a href="./liner.html">SELF LINER NOTES</a>
+        <a href="./bio.html">BIOGRAPHY</a>
+        <a href="./lounge.html">LOUNGE</a>
+        <a href="./contact.html">CONTACT / OTHER</a>
+
+    </nav>
+
+    <main>
+
+        <h2 class="page-title">
+            CONTACT / OTHER
+        </h2>
+
+
+        <!-- CONTACT -->
+
+        <section>
+
+            <h3 class="section-title">CONTACT</h3>
+
+            <div class="contact-item">
+
+                <button class="contact-header"
+                        onclick="toggleItem(this)">
+
+                    <span>作品に関するお問い合わせ</span>
+
+                    <span class="contact-icon">+</span>
+
+                </button>
+
+                <div class="contact-content">
+
+                    <p>
+                        ・piapro掲載の音源の使用について（不明点等）<br>
+                        ・まるこげぱん発の頒布作品に関して（不具合等）
+                    </p>
+
+                    <p>
+                        上記2点は例になります。<br>
+                        その他ご相談も受け付けております。
+                    </p>
+
+                    <p>
+                        なお音源の使用規約は
+                        <a href="#music-rule"
+                           onclick="openMusicRule(event)">
+                           OTHER ↗
+                        </a>
+                        にも掲載していますので、<br>
+                        フォームへご入力いただく前に一度ご確認をお願いいたします。
+                    </p>
+
+                    <a class="external-link"
+                       data-link="form"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        お問い合わせフォーム ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <button class="contact-header"
+                        onclick="toggleItem(this)">
+
+                    <span>お仕事・ご依頼について</span>
+
+                    <span class="contact-icon">+</span>
+
+                </button>
+
+                <div class="contact-content">
+
+                    <p>
+                        現在、受け付けておりません。
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <button class="contact-header"
+                        onclick="toggleItem(this)">
+
+                    <span>返信・対応について</span>
+
+                    <span class="contact-icon">+</span>
+
+                </button>
+
+                <div class="contact-content">
+
+                    <p>
+                        フォームへご入力いただいた内容への返信・対応については7日ほどお時間を頂戴いたします。
+                    </p>
+
+                    <p>
+                        緊急の内容であれば、
+                        <a data-link="twitter"
+                           target="_blank"
+                           rel="noopener noreferrer">
+
+                            XのDM
+
+                        </a>
+                        まで直接ご連絡をお願いいたします。
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- OTHER -->
+
+        <section class="other-section">
+
+            <h3 class="section-title">OTHER</h3>
+
+
+            <div class="contact-item">
+
+                <button class="contact-header"
+                        onclick="toggleItem(this)">
+
+                    <span>マシュマロ</span>
+
+                    <span class="contact-icon">+</span>
+
+                </button>
+
+                <div class="contact-content">
+
+                    <p>
+                        作品への感想、めそ²本人に物申したい事や質問etc...
+                    </p>
+
+                    <p>
+                        個別に気ままにお返事を送ります。<br>
+                        忘れた頃にお届けしてしまうかもしれませんが、<br>
+                        暖かい飲み物を片手にだら〜っとお待ちください。
+                    </p>
+
+                    <a class="external-link"
+                       data-link="marshmallow"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        マシュマロをぶんなげる ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <button class="contact-header"
+                        onclick="toggleItem(this)">
+
+                    <span>Discord</span>
+
+                    <span class="contact-icon">+</span>
+
+                </button>
+
+                <div class="contact-content">
+
+                    <p>
+                        個人及びサークルの活動のお知らせを受け取ることができます。
+                    </p>
+
+                    <p>
+                        また、サーバー参加者であるみなさんによる飯テロもお待ちしています。
+                    </p>
+
+                    <p>
+                        Discordサーバー限定コンテンツであるインスト音源プレイヤー『Messo²Cafe』もあります。
+                    </p>
+
+                    <p>
+                        気になる方は奮ってご参加ください。
+                    </p>
+
+                    <a class="external-link"
+                       data-link="discord"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        Discordサーバーに参加する ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <button class="contact-header"
+                        onclick="toggleItem(this)">
+
+                    <span>みなさんへのお願い</span>
+
+                    <span class="contact-icon">+</span>
+
+                </button>
+
+                <div class="contact-content">
+
+                    <p>
+                        自作発言や生成AI学習を目的とする音源の使用はおやめください。
+                    </p>
+
+                    <p>
+                        あらゆるトラブルについて、完全に防ぐことは不可能だと感じておりますが、<br>
+                        個々の善意により成り立つことだと認識しておりますので、遵守いただけると幸いです。
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-item"
+                 id="music-rule">
+
+                <button class="contact-header"
+                        onclick="toggleItem(this)">
+
+                    <span>楽曲の使用について</span>
+
+                    <span class="contact-icon">+</span>
+
+                </button>
+
+                <div class="contact-content">
+
+                    <p>
+                        現在、通常音源（onvocal）の一次配布は行っておりません。
+                    </p>
+
+                    <p>
+                        また動画サイトから切り抜いての使用や音声分離による音源の再配布は許可しておりません。<br>
+                        予め、ご了承ください。
+                    </p>
+
+                    <p>
+                        offvocal版については順次piaproにて掲載を行なっております。
+                    </p>
+
+                    <p>
+                        offvocal版を使用した歌ってみた等の二次創作については許可しております。
+                    </p>
+
+                    <p>
+                        使用に関するご連絡は不要ですが、作品投稿の際にクレジットの記載を行なっていただきますよう、よろしくお願いいたします。
+                    </p>
+
+                    <p>
+                        例）<br>
+                        入水、白昼の海（Escape）/ めそ²<br>
+                        【YouTube / ニコニコ動画リンク】
+                    </p>
+
+                    <p>
+                        mayoiuni、おこげ名義作品については<br>
+                        旧名義（現めそ²）の表記でお願いいたします。
+                    </p>
+
+                    <a class="external-link"
+                       data-link="piapro"
+                       target="_blank"
+                       rel="noopener noreferrer">
+
+                        piapro ↗
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="contact-item">
+
+                <button class="contact-header"
+                        onclick="toggleItem(this)">
+
+                    <span>映像の取り扱いについて</span>
+
+                    <span class="contact-icon">+</span>
+
+                </button>
+
+                <div class="contact-content">
+
+                    <p>
+                        公開しているMVに使用した動画素材の中には、pixabayからお借りしている素材もございます。
+                    </p>
+
+                    <p>
+                        そのため、投稿されている映像の第三者による転載（切り抜き含む）や再配布は一律禁止しております。
+                    </p>
+
+                    <p>
+                        ご理解のほど、よろしくお願いいたします。
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        © 2027 めそ² / まるこげぱん
+    </footer>
+
+
+    <script>
+
+        /* 外部リンク */
+
+        const links = {
+
+            form: "https://docs.google.com/forms/d/e/1FAIpQLSe_3NDQCOIGkg20XpUA8xccZjEo-guyG5C3qtdBZk-qFzI9Xw/viewform?usp=header",
+
+            twitter: "https://x.com/okoge_e",
+
+            marshmallow: "https://marshmallow-qa.com/3xveujfqau99q9u?t=Q0H2el&utm_medium=url_text&utm_source=promotion",
+
+            discord: "https://discord.gg/JDeVbjXajU",
+
+            piapro: "https://piapro.jp/okoge_e"
+
+        };
+
+
+        document.querySelectorAll("[data-link]")
+            .forEach(link => {
+
+                const key = link.dataset.link;
+
+                if (links[key]) {
+                    link.href = links[key];
+                }
+
+            });
+
+
+        /* 項目の開閉 */
+
+        function toggleItem(button) {
+
+            const content =
+                button.nextElementSibling;
+
+            const icon =
+                button.querySelector(".contact-icon");
+
+            const isOpen =
+                content.classList.toggle("open");
+
+            icon.textContent = isOpen ? "−" : "+";
+
+        }
+
+
+        /* 楽曲の使用規約へ移動 */
+
+        function openMusicRule(event) {
+
+            event.preventDefault();
+
+            const item =
+                document.getElementById("music-rule");
+
+            const button =
+                item.querySelector(".contact-header");
+
+            const content =
+                item.querySelector(".contact-content");
+
+            if (!content.classList.contains("open")) {
+
+                toggleItem(button);
+
+            }
+
+            item.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        }
+
+
+        /* ハンバーガーメニュー */
+
+        function toggleMenu() {
+
+            document.getElementById("menu")
+                .classList.toggle("open");
+
+            document.querySelector(".menu-overlay")
+                .classList.toggle("open");
+
+            document.body.classList.toggle("menu-open");
+
+        }
+
+    </script>
+
+</body>
+
+</html>
