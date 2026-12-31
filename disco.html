@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DISCO GRAPHY | Messo² DATACENTER</title>
+
+    <style>
+
+        html{
+            overflow-y: scroll;
+        }
+        
+        body {
+            margin: 0;
+            background: #fff;
+            color: #222;
+            font-family: "Yu Mincho", "Hiragino Mincho ProN", "Times New Roman", serif;
+        }
+
+        header {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        header h1 {
+            font-size: 18px;
+            font-weight: normal;
+            letter-spacing: 0.08em;
+        }
+
+        main {
+            width: 85%;
+            max-width: 800px;
+            margin: 80px auto 150px;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 24px;
+            font-weight: normal;
+            letter-spacing: 0.1em;
+            margin-bottom: 70px;
+        }
+
+        /* 年度選択 */
+
+        .year-list {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 100px;
+        }
+
+        .year-list button {
+            padding: 5px 0;
+            border: none;
+            border-bottom: 1px solid transparent;
+            background: none;
+            color: #999;
+            font: inherit;
+            cursor: pointer;
+        }
+
+        .year-list button.active {
+            color: #222;
+            border-bottom: 1px solid #222;
+        }
+
+        /* セクション見出し */
+
+        .section-title {
+            font-size: 24px;
+            font-weight: normal;
+            letter-spacing: 0.1em;
+            border-bottom: 1px solid #ccc;
+            padding-bottom: 15px;
+            margin: 0 0 40px;
+        }
+
+        /* 外部リンク */
+
+        .playlist-links {
+            border-top: none;
+        }
+
+        .playlist-links a {
+            display: flex;
+            justify-content: space-between;
+            padding: 18px 0;
+            border-bottom: 1px solid #ccc;
+            color: #222;
+            text-decoration: none;
+        }
+
+        .playlist-links a:hover {
+            opacity: 0.4;
+        }
+
+        /* 楽曲一覧 */
+
+        .release-song {
+            margin-top: 100px;
+        }
+
+        .sort-controls {
+            display: flex;
+            justify-content: flex-end;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .sort-controls button {
+            padding: 0;
+            border: none;
+            background: none;
+            color: #999;
+            font: inherit;
+            font-size: 12px;
+            cursor: pointer;
+        }
+
+        .sort-controls button.active {
+            color: #222;
+        }
+
+        .song-item {
+            padding: 20px 0;
+            border-bottom: 1px solid #ccc;
+        }
+
+        .song-title {
+            font-size: 18px;
+        }
+
+        .song-date {
+            margin-top: 5px;
+            color: #777;
+            font-size: 12px;
+        }
+
+        .empty-message {
+            color: #777;
+            font-size: 14px;
+        }
+
+        /* ハンバーガーメニュー */
+
+        .menu-button {
+            position: fixed;
+            left: min(500px, 5vw);
+            top: 40px;
+            z-index: 1000;
+
+            width: 50px;
+            height: 50px;
+            padding: 0;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .menu-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 998;
+            display: none;
+        }
+
+        .menu-overlay.open {
+            display: block;
+        }
+
+        .menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+
+            width: min(320px, 85vw);
+            height: 100vh;
+            height: 100dvh;
+
+            padding: 100px 40px;
+            box-sizing: border-box;
+            overflow-y: auto;
+
+            background: #fff;
+            z-index: 999;
+        }
+
+        .menu.open {
+            display: block;
+        }
+
+        .menu a {
+            display: block;
+            margin: 15px 0;
+            color: #222;
+            text-decoration: none;
+        }
+
+        body.menu-open {
+            overflow: hidden;
+        }
+
+        @media (max-width: 768px) {
+            .menu-button {
+                top: 20px;
+                left: 20px;
+                width: 44px;
+                height: 44px;
+                font-size: 24px;
+            }
+
+            .year-list {
+                gap: 30px;
+            }
+        }
+
+        /* フッター */
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            font-size: 11px;
+            color: #777777;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <button class="menu-button" onclick="toggleMenu()">
+        ☰
+    </button>
+
+    <div class="menu-overlay" onclick="toggleMenu()"></div>
+
+    <nav class="menu" id="menu">
+        <a href="./index.html">ENTRANCE</a>
+        <a href="./solo.html">SOLO CIRCLE</a>
+        <a href="./disco.html">DISCO GRAPHY</a>
+        <a href="./liner.html">SELF LINER NOTES</a>
+        <a href="./bio.html">BIOGRAPHY</a>
+       <a href="./lounge.html">LOUNGE</a>
+        <a href="./contact.html">CONTACT / OTHER</a>
+    </nav>
+
+    <header>
+        <h1>Messo² DATACENTER</h1>
+    </header>
+
+    <main>
+
+        <h2 class="page-title">DISCO GRAPHY</h2>
+
+        <!-- 年度選択 -->
+
+        <div class="year-list" id="yearList"></div>
+
+        <!-- プレイリスト -->
+
+        <section>
+            <h2 class="section-title">PLAY LIST</h2>
+            <div class="playlist-links" id="playlistLinks"></div>
+        </section>
+
+        <!-- 楽曲一覧 -->
+
+        <section class="release-song">
+            <h2 class="section-title">RELEASE SONG</h2>
+
+            <div class="sort-controls">
+                <button id="ascButton" onclick="changeOrder('ASC')">
+                    ↑ ASC
+                </button>
+
+                <button id="descButton" onclick="changeOrder('DESC')">
+                    ↓ DESC
+                </button>
+            </div>
+
+            <div id="songList"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        © 2027 めそ² / まるこげぱん
+    </footer>
+
+    <script>
+
+        /* ここに楽曲データを追加する */
+
+        const archive = {
+
+            "2027": {
+                links: {
+                    youtube: "",
+                    niconico: "",
+                    bilibili: ""
+                },
+
+                songs: [
+                   
+                    
+                ]
+            },
+
+            "2026": {
+                links: {
+                    youtube: "https://youtube.com/playlist?list=PLJmhWkfrqLig",
+                    niconico: "https://www.nicovideo.jp/series/590381",
+                    bilibili: "https://space.bilibili.com/ja/3747569928767610/lists/9939033"
+                },
+
+                songs: [
+                    { title: "花雨（Kau)", date: "2026.04.03" },
+                    { title: "モンタージュ（Montage)", date: "2026.07.03" },
+                    { title: "壊夏（Trace of you)", date: "2026.08.08" },
+                    { title: "入水、白昼の海（Escape)", date: "2026.12.20" },
+                    { title: "檻（Paradise Lost)", date: "2026.12.12" },
+                    { title: "無垢（Empty)", date: "2026.11.27" }
+                ]
+            },
+
+            "2025": {
+                links: {
+                    youtube: "https://youtube.com/playlist?list=PLc7QNH8sIi8k",
+                    niconico: "https://www.nicovideo.jp/series/590555",
+                    bilibili: "https://space.bilibili.com/ja/3747569928767610/lists/9939022"
+                },
+
+                songs: [
+                     { title: "海へ（to the sea)", date: "2025.10.11" }
+                ]
+            }
+        };
+
+        const years = Object.keys(archive)
+            .sort((a, b) => Number(b) - Number(a));
+
+        let currentYear = years[0];
+        let currentOrder = "ASC";
+
+        /* 年度を切り替える */
+
+        function changeYear(year) {
+            currentYear = year;
+            renderArchive();
+        }
+
+        /* 昇降順を切り替える */
+
+        function changeOrder(order) {
+            currentOrder = order;
+            renderArchive();
+        }
+
+        /* ページの表示 */
+
+        function renderArchive() {
+            const data = archive[currentYear];
+
+            /* 年度 */
+
+            const yearList = document.getElementById("yearList");
+            yearList.innerHTML = "";
+
+            years.forEach(year => {
+                const button = document.createElement("button");
+
+                button.textContent = year;
+
+                if (year === currentYear) {
+                    button.classList.add("active");
+                }
+
+                button.onclick = () => changeYear(year);
+
+                yearList.appendChild(button);
+            });
+
+            /* プレイリスト */
+
+            const playlistLinks = document.getElementById("playlistLinks");
+            playlistLinks.innerHTML = "";
+
+            const platforms = [
+                { name: "YouTube", url: data.links.youtube },
+                { name: "ニコニコ動画", url: data.links.niconico },
+                { name: "bilibili", url: data.links.bilibili }
+            ];
+
+            platforms.forEach(platform => {
+                if (!platform.url) return;
+
+                const link = document.createElement("a");
+
+                link.href = platform.url;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                const name = document.createElement("span");
+                name.textContent = platform.name;
+
+                const arrow = document.createElement("span");
+                arrow.textContent = "↗";
+
+                link.append(name, arrow);
+                playlistLinks.appendChild(link);
+            });
+
+            /* 並び替えボタン */
+
+            document.getElementById("ascButton")
+                .classList.toggle("active", currentOrder === "ASC");
+
+            document.getElementById("descButton")
+                .classList.toggle("active", currentOrder === "DESC");
+
+            /* 楽曲 */
+
+            const songList = document.getElementById("songList");
+            songList.innerHTML = "";
+
+            const songs = [...data.songs].sort((a, b) => {
+                return a.date.localeCompare(b.date);
+            });
+
+            if (currentOrder === "DESC") {
+                songs.reverse();
+            }
+
+            if (songs.length === 0) {
+                const message = document.createElement("p");
+                message.className = "empty-message";
+                message.textContent = "楽曲情報はありません。";
+                songList.appendChild(message);
+                return;
+            }
+
+            songs.forEach(song => {
+                const item = document.createElement("div");
+                item.className = "song-item";
+
+                const title = document.createElement("div");
+                title.className = "song-title";
+                title.textContent = song.title;
+
+                const date = document.createElement("div");
+                date.className = "song-date";
+                date.textContent = song.date
+                    ? "RELEASE " + song.date
+                    : "RELEASE ―";
+
+                item.append(title, date);
+                songList.appendChild(item);
+            });
+        }
+
+        /* ハンバーガー */
+
+        function toggleMenu() {
+            document.getElementById("menu")
+                .classList.toggle("open");
+
+            document.querySelector(".menu-overlay")
+                .classList.toggle("open");
+
+            document.body.classList.toggle("menu-open");
+        }
+
+        renderArchive();
+
+    </script>
+
+</body>
+</html>
