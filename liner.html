@@ -37,33 +37,29 @@
         /* ハンバーガーメニュー */
 
         .menu-button {
-    position: fixed;
-    top: 40px;
-    left: min(500px, 5vw);
-    z-index: 1000;
+            position: fixed;
+            left: min(500px, 5vw);
+            top: 40px;
+            z-index: 1000;
 
-    width: 50px;
-    height: 50px;
-    padding: 0;
+            width: 50px;
+            height: 50px;
+            padding: 0;
 
-    display: flex;
-    align-items: center;
-    justify-content: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-    border: none;
-    border-radius: 5px;
-    background: #e0e0e0;
-
-    font-size: 32px;
-    cursor: pointer;
-}
+            font-size: 32px;
+            cursor: pointer;
+        }
 
         .menu-overlay {
-            display: none;
             position: fixed;
             inset: 0;
             background: rgba(0, 0, 0, 0.45);
             z-index: 998;
+            display: none;
         }
 
         .menu-overlay.open {
@@ -75,28 +71,46 @@
             position: fixed;
             top: 0;
             left: 0;
+
             width: min(320px, 85vw);
             height: 100vh;
-            box-sizing: border-box;
+            height: 100dvh;
+
             padding: 100px 40px;
+            box-sizing: border-box;
+            overflow-y: auto;
+
             background: #fff;
             z-index: 999;
-            overflow-y: auto;
         }
 
         .menu.open {
             display: block;
         }
 
+        .menu a {
+            display: block;
+            margin: 15px 0;
+            color: #222;
+            text-decoration: none;
+        }
+
         body.menu-open {
             overflow: hidden;
         }
 
-        .menu a {
-            display: block;
-            padding: 10px 0;
-            color: #222;
-            text-decoration: none;
+        @media (max-width: 768px) {
+            .menu-button {
+                top: 20px;
+                left: 20px;
+                width: 44px;
+                height: 44px;
+                font-size: 24px;
+            }
+
+            .year-list {
+                gap: 30px;
+            }
         }
 
         /* メイン */
