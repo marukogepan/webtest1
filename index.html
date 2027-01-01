@@ -381,15 +381,31 @@ body.menu-open {
 
 .more-videos {
   text-align: center;
-  margin-top: 25px;
+  margin-top: 80px;
 }
 
 .more-videos summary {
-  display: inline-block;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  width: 100%;
   cursor: pointer;
   color: black;
-  font-weight: bold;
-  font-size: 18px;
+  font-weight: normal;
+  font-size: 20px;
+  text-align: left;
+
+  border-bottom: 1px solid #222222;
+  padding-bottom: 12px;
+}
+
+.more-videos summary .toggle-mark::before{
+    content: "+";
+}
+
+.more-videos[open] summary .toggle-mark::before{
+    content: "-";
 }
 
 .extra-players {
@@ -588,7 +604,7 @@ body.menu-open {
 
     <div class="streaming-links">
 
-        <a href="https://n0.com/s/bn1e0imqpx9q">PLAY NOW</a>
+        <a href="https://n0.com/s/bn1e0imqpx9q">PLAY NOW↗︎</a>
 
     </div>
 
@@ -624,7 +640,9 @@ body.menu-open {
     </div>
 
     <details class="more-videos">
-  <summary>OTHER PLATFORMS</summary>
+  <summary>OTHER PLATFORMS
+    <span class="toggle-mark"></span>
+  </summary>
 
   <div class="extra-players">
 
